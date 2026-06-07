@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI City — A Multilevel Map of Computer Science</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="hero">
+    <div>
+      <p class="eyebrow"> A Map of Computer Science · Munteanu Andreas</p>
+      <h1>Computer Science as a City</h1>
+      <p class="subtitle">A multilevel interactive map of Computer Science through Artificial Intelligence</p>
+    </div>
+    <button id="resetBtn" class="ghost-btn" type="button">Reset view</button>
+  </header>
+
+  <main class="layout full-map">
+    <section class="map-card" aria-labelledby="map-title">
+      <div class="map-topline">
+        <div>
+          <h2 id="map-title">Interactive City Map</h2>
+          <p>Click districts, roads, bridges, or landmarks to explore the structure of Computer Science.</p>
+        </div>
+        <div class="legend">
+          <span><i class="dot district-dot"></i>District</span>
+          <span><i class="dot road-dot"></i>Road</span>
+          <span><i class="dot bridge-dot"></i>Bridge</span>
+          <span><i class="dot quest-dot"></i>Open problem</span>
+          <span><i class="dot local-dot"></i>UVT hub</span>
+        </div>
+      </div>
+
+      <div class="map-controls" aria-label="Map controls">
+        <button id="zoomOutBtn" type="button" aria-label="Zoom out">−</button>
+        <button id="zoomResetBtn" type="button" aria-label="Reset zoom">100%</button>
+        <button id="zoomInBtn" type="button" aria-label="Zoom in">+</button>
+      </div>
+
+      <div class="city-viewport" id="cityViewport" aria-label="Interactive draggable city map">
+        <button class="activation-hint" id="mapActivationHint" type="button">
+          <span>Click the map to activate pan & zoom</span>
+          <small>After activation: drag to move, wheel/pinch to zoom</small>
+        </button>
+        <div class="city-transform" id="cityTransform">
+          <div class="city-wrap">
+          <svg class="roads" viewBox="0 0 1600 920" preserveAspectRatio="none" aria-hidden="true">
+            <path class="road ring" data-connection="city-ring" d="M285 190 C470 70, 1060 70, 1310 230 C1500 360, 1480 635, 1270 755 C1015 900, 520 875, 265 725 C80 615, 65 330, 285 190" />
+
+            <path class="road highway" data-connection="ai-ml" d="M800 455 C940 360, 1085 305, 1275 255" />
+            <path class="road" data-connection="ai-theory" d="M800 455 C650 360, 520 285, 330 235" />
+            <path class="road highway" data-connection="ai-data" d="M800 455 C960 455, 1120 505, 1330 535" />
+            <path class="road" data-connection="ai-se" d="M800 455 C650 525, 520 590, 320 670" />
+            <path class="road highway" data-connection="ai-cloud" d="M800 455 C805 610, 810 725, 815 825" />
+            <path class="road bridge" data-connection="ai-ethics" d="M800 455 C775 330, 780 220, 790 95" />
+            <path class="road" data-connection="ai-hci" d="M800 455 C635 450, 475 430, 255 430" />
+            <path class="road" data-connection="ai-robotics" d="M800 455 C960 340, 1095 230, 1365 120" />
+            <path class="road" data-connection="ai-nlp" d="M800 455 C870 330, 940 215, 1030 135" />
+            <path class="road" data-connection="ai-vision" d="M800 455 C1000 420, 1180 375, 1430 360" />
+
+            <path class="road" data-connection="ml-security" d="M1275 255 C1430 330, 1450 495, 1375 715" />
+            <path class="road" data-connection="data-cloud" d="M1330 535 C1150 670, 980 765, 815 825" />
+            <path class="road" data-connection="data-db" d="M1330 535 C1250 610, 1160 690, 1050 755" />
+            <path class="road" data-connection="theory-security" d="M330 235 C220 350, 190 515, 250 740" />
+            <path class="road" data-connection="se-hci" d="M320 670 C250 590, 230 510, 255 430" />
+            <path class="road" data-connection="se-db" d="M320 670 C560 750, 800 780, 1050 755" />
+            <path class="road" data-connection="robotics-vision" d="M1365 120 C1415 175, 1440 255, 1430 360" />
+            <path class="road" data-connection="nlp-ethics" d="M1030 135 C945 105, 870 92, 790 95" />
+            <path class="road" data-connection="vision-ml" d="M1430 360 C1390 310, 1345 280, 1275 255" />
+            <path class="road" data-connection="graphics-hci" d="M145 545 C170 500, 205 462, 255 430" />
+            <path class="road" data-connection="graphics-vision" d="M145 545 C480 620, 1000 570, 1430 360" />
+            <path class="road" data-connection="systems-security" d="M565 835 C740 835, 1110 805, 1375 715" />
+            <path class="road" data-connection="theory-quantum" d="M330 235 C410 145, 505 100, 620 110" />
+            <path class="road" data-connection="quantum-security" d="M620 110 C945 185, 1200 395, 1375 715" />
+            <path class="road local-road" data-connection="uvt-global" d="M800 455 C690 610, 560 750, 430 845" />
+            <path class="road local-road" data-connection="uvt-synasc" d="M430 845 C545 855, 680 850, 815 825" />
+            <path class="road local-road" data-connection="uvt-theory" d="M430 845 C390 660, 360 435, 330 235" />
+          </svg>
+
+          <div class="city-water"></div>
+          <button class="city-park park-one" data-area="researchpark" type="button">Research Park</button>
+          <button class="city-park park-two" data-area="problempark" type="button">Open Problems Park</button>
+          <div class="city-block block-one"></div>
+          <div class="city-block block-two"></div>
+          <div class="city-block block-three"></div>
+          <div class="city-block block-four"></div>
+
+          <button class="district center ai" data-area="ai" style="--x:50%;--y:50%;">
+            <span>AI Center</span>
+            <small>reason · learn · act</small>
+          </button>
+
+          <button class="district theory" data-area="theory" style="--x:20.5%;--y:25.5%;">
+            <span>Theory Quarter</span>
+            <small>algorithms · logic</small>
+          </button>
+
+          <button class="district quantum" data-area="quantum" style="--x:38.8%;--y:12%;">
+            <span>Quantum Computing Heights</span>
+            <small>qubits · complexity</small>
+          </button>
+
+          <button class="district ethics" data-area="ethics" style="--x:49.4%;--y:10.2%;">
+            <span>Ethics & Society Square</span>
+            <small>impact · values</small>
+          </button>
+
+          <button class="district nlp" data-area="nlp" style="--x:64.4%;--y:15%;">
+            <span>NLP Library</span>
+            <small>language · meaning</small>
+          </button>
+
+          <button class="district robotics" data-area="robotics" style="--x:85.3%;--y:13%;">
+            <span>Robotics Works</span>
+            <small>sensors · action</small>
+          </button>
+
+          <button class="district ml" data-area="ml" style="--x:79.7%;--y:28%;">
+            <span>Machine Learning District</span>
+            <small>models · prediction</small>
+          </button>
+
+          <button class="district vision" data-area="vision" style="--x:89.4%;--y:39.2%;">
+            <span>Computer Vision Gallery</span>
+            <small>images · perception</small>
+          </button>
+
+          <button class="district data" data-area="data" style="--x:83.2%;--y:58.2%;">
+            <span>Data Science Market</span>
+            <small>data · evidence</small>
+          </button>
+
+          <button class="district database" data-area="database" style="--x:65.6%;--y:82%;">
+            <span>Database Archive</span>
+            <small>storage · queries</small>
+          </button>
+
+          <button class="district cloud" data-area="cloud" style="--x:50.9%;--y:89.7%;">
+            <span>Cloud & Distributed Harbor</span>
+            <small>scale · parallelism</small>
+          </button>
+
+          <button class="district systems" data-area="systems" style="--x:35.3%;--y:90.8%;">
+            <span>Operating Systems Terminal</span>
+            <small>processes · resources</small>
+          </button>
+
+          <button class="district local uvt" data-area="uvt" style="--x:26.9%;--y:92%;">
+            <span>UVT Local Hub</span>
+            <small>Timișoara · department</small>
+          </button>
+
+          <button class="district software" data-area="software" style="--x:20%;--y:72.8%;">
+            <span>Software Engineering Zone</span>
+            <small>build · test · deploy</small>
+          </button>
+
+          <button class="district graphics" data-area="graphics" style="--x:9.1%;--y:59.2%;">
+            <span>Graphics Studio</span>
+            <small>render · visualize</small>
+          </button>
+
+          <button class="district hci" data-area="hci" style="--x:15.9%;--y:46.7%;">
+            <span>HCI Plaza</span>
+            <small>users · interaction</small>
+          </button>
+
+          <button class="district security" data-area="security" style="--x:85.9%;--y:77.7%;">
+            <span>Cybersecurity Gate</span>
+            <small>protect · attack · defend</small>
+          </button>
+
+          <button class="marker monument" data-area="people" style="--x:43%;--y:41%;" title="People Monument">People Monument</button>
+          <button class="marker lab" data-area="activities" style="--x:57.3%;--y:47%;" title="Theory / Experiment / Design Lab">Activity Lab</button>
+          <button class="marker venue" data-area="venues" style="--x:70.5%;--y:35%;" title="Conference Hall">Conference Hall</button>
+          <button class="marker quest" data-area="problems" style="--x:59.5%;--y:64.5%;" title="Open Problem Quest Board">Quest Board</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <aside class="panel drawer" id="infoDrawer" aria-live="polite" aria-hidden="true">
+      <button class="drawer-close" id="drawerCloseBtn" type="button" aria-label="Close information panel">×</button>
+      <div id="panel-content">
+        <p class="eyebrow">Selected area</p>
+        <h2>Welcome to AI City</h2>
+        <p>This interactive map presents Computer Science as a city. Each district is a CS area, roads show dependency and influence, bridges show interdisciplinary connections, and landmarks show people, venues, activities, and open problems.</p>
+      </div>
+    </aside>
+  </main>
+
+  <div class="modal-backdrop" id="infoModal" aria-hidden="true">
+    <aside class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <button class="modal-close" id="modalCloseBtn" type="button" aria-label="Close information panel">×</button>
+      <div id="modal-content">
+        <p class="eyebrow">Selected area</p>
+        <h2 id="modal-title">AI City</h2>
+        <p>Select a district or road to explore it.</p>
+      </div>
+    </aside>
+  </div>
+
+  <section class="rubric">
+    <h2>Map structure</h2>
+    <div class="rubric-grid">
+      <article>
+        <h3>Main activities</h3>
+        <p>Each district separates theory, experiment, and design.</p>
+      </article>
+      <article>
+        <h3>Connections</h3>
+        <p>Roads, bridges, and highways show dependency, influence, and interdisciplinary links.</p>
+      </article>
+      <article>
+        <h3>Problems</h3>
+        <p>Quest markers explain important and open problems through intuitive examples.</p>
+      </article>
+      <article>
+        <h3>People & venues</h3>
+        <p>Monuments and conference halls collect major researchers, journals, and conferences.</p>
+      </article>
+      <article>
+        <h3>Local + global</h3>
+        <p>The UVT hub connects the global CS/AI ecosystem to AIDC, SYNASC, and local research themes.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="sources">
+    <h2>Reference anchors</h2>
+    <ul>
+      <li>Denning’s view of Computer Science as theory, experimentation, and design is used as the structure for every district.</li>
+      <li>ACM/IEEE-CS/AAAI Computer Science Curricula 2023 is used as a global reference for modern CS areas, competencies, and cross-cutting topics such as AI, security, software engineering, graphics, databases, and ethics.</li>
+      <li>UVT Artificial Intelligence and Distributed Computing is used for the local dimension: AI, machine learning, automated reasoning, robust intelligent systems, cloud technologies, and distributed/parallel algorithms.</li>
+      <li>SYNASC is used as the local/global venue connection for symbolic and numeric algorithms, formal methods, AI, distributed computing, and theory of computing.</li>
+    </ul>
+  </section>
+
+  <footer>
+    <p>Computer Science City · Interactive single-page project · HTML, CSS, JavaScript · <a href="https://github.com/andreasmunteanu" target="_blank" rel="noopener noreferrer">GitHub: andreasmunteanu</a></p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
